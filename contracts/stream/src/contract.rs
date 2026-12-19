@@ -422,7 +422,7 @@ impl StreamContract {
     fn extend_by_funding(stream: &mut Stream, amount: i128) -> Result<(), Error> {
         math::require_positive(amount)?;
         if amount.checked_rem(stream.rate_per_second) != Some(0) {
-            return Err(Error::InvalidAmount);
+            return Err(Error::StreamNotMultipleOfRate);
         }
 
         let seconds = u64::try_from(math::div(amount, stream.rate_per_second)?)
