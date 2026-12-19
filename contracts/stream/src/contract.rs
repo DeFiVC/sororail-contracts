@@ -339,6 +339,8 @@ impl StreamContract {
 
         auth::require_distinct(&new_recipient, &stream.recipient)?;
 
+        let withdrawn = stream.withdrawn;
+        let available = stream.available_at(env.ledger().timestamp())?;
         let old_recipient = stream.recipient.clone();
         stream.recipient = new_recipient.clone();
         storage::save(&env, &stream);
@@ -346,6 +348,8 @@ impl StreamContract {
         events::RecipientTransferred {
             from: old_recipient,
             to: new_recipient,
+            withdrawn,
+            available,
         }
         .publish(&env);
         Ok(())

@@ -17,7 +17,7 @@ use sororail_common::{storage::INSTANCE_BUMP, testutils::TestEnv, Error};
 
 use crate::{
     contract::{StreamContract, StreamContractClient},
-    events::{Cancelled, Created, Extended, ToppedUp, ToppedUpFrom, Withdrawn},
+    events::{Cancelled, Created, Extended, RecipientTransferred, ToppedUp, ToppedUpFrom, Withdrawn},
     types::Stream,
 };
 
